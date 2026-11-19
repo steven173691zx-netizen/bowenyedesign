@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>/* arriving from the menu: paint the menu's wipe colour from the very first frame */try{const g=JSON.parse(sessionStorage.getItem('gridCircle')||'null');if(g&&g.bg)document.documentElement.style.background=g.bg}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cobi — Coffee Bike · Bowen Ye</title>
+<meta name="description" content="Cobi — a warm coffee station wherever you go. A coffee bike for the Virginia Tech Recovery Community with storage, two water dispensers, cup holders and a fold-up table. Industrial design by Bowen Ye.">
+<meta property="og:title" content="Cobi — Coffee Bike · Bowen Ye">
+<meta property="og:description" content="A warm coffee station wherever you go.">
+<meta property="og:image" content="img/cobi/hero.jpg">
+<meta name="theme-color" content="#F3ECE1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%23C8571B'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..500;1,9..144,300..500&family=Geist:wght@300;400;500&family=Geist+Mono:wght@400&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..500;1,9..144,300..500&family=Geist:wght@300;400;500&family=Geist+Mono:wght@400&display=swap"></noscript>
+<link rel="stylesheet" href="shared/ui.css">
+<style>
+/* ── Cobi: golden hour · soft serif · cream, espresso and burnt orange ── */
+:root{
+  --bg:#F3ECE1; --ink:#2A1D14; --ink-2:#6A5546; --ink-3:#9A8575; --rule:rgba(42,29,20,.14);
+  --accent:#C8571B; --on-accent:#fff; --nav-bg:#F3ECE1; --espresso:#24170F; --cream:#F3ECE1;
+  --display:"Fraunces",Georgia,serif; --r:18px;
+}
+.head .title{font-weight:350;font-size:clamp(2.6rem,5vw,4.6rem);letter-spacing:-.02em;font-variation-settings:"opsz" 144}
+.head .title .wd:last-child{font-style:italic}
+
+/* hero — full-bleed sunset */
+.hero{position:relative;height:100vh;min-height:560px;overflow:hidden;color:#FBF4EA}
+.hero-media{position:absolute;inset:0;overflow:hidden}
+.hero-media img{will-change:transform;transform-origin:60% 60%}
+.hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(36,23,15,.35),rgba(36,23,15,0) 30%,rgba(36,23,15,0) 50%,rgba(36,23,15,.78))}
+.hero-copy{position:absolute;left:0;right:0;bottom:clamp(1.6rem,5vh,3.5rem);align-items:end;will-change:transform}
+.hero-copy .l{grid-column:1/8}
+.hero-copy .r{grid-column:9/13;justify-self:end;text-align:right}
+.hero .kick{display:block;color:rgba(251,244,234,.75);margin-bottom:.6rem}
+.hero h1{font-family:var(--display);font-style:italic;font-weight:300;font-size:clamp(8rem,24vw,24rem);line-height:.9;letter-spacing:-.04em;font-variation-settings:"opsz" 144;margin-left:-.04em}
+.hero .r p{font-family:var(--display);font-size:clamp(1.4rem,2.2vw,2rem);line-height:1.25;font-weight:300;max-width:16ch;margin-left:auto}
+
+/* café details: stamped section numbers, a menu-card spec sheet, marker underline, steam */
+.head .num{width:68px;height:68px;margin-bottom:1.8rem;display:grid;place-items:center;border-radius:50%;font-family:var(--display);font-style:italic;font-size:1.35rem;letter-spacing:0;color:var(--accent);
+  border:1.5px solid var(--accent);box-shadow:inset 0 0 0 4px var(--bg),inset 0 0 0 5.5px rgba(200,87,27,.55);
+  opacity:var(--hp,1);transform:rotate(calc(-14deg + var(--hp,1) * 6deg)) scale(calc(1.5 - .5 * var(--hp,1)))}
+.head .num::after{display:none}
+.menu-card{grid-column:9/13;border:1px solid var(--rule);border-radius:var(--r);padding:1.6rem 1.7rem 1.2rem;background:rgba(255,250,242,.55)}
+.menu-card h3{font-family:var(--display);font-style:italic;font-weight:350;font-size:1.5rem;text-align:center;margin-bottom:.2rem}
+.menu-card .sub{display:block;text-align:center;font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);margin-bottom:1.1rem}
+.menu-card .row{display:flex;align-items:baseline;gap:.6rem;padding:.55rem 0;font-size:.95rem}
+.menu-card .row span{font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);flex:none}
+.menu-card .row i{flex:1;border-bottom:1.5px dotted rgba(42,29,20,.28);transform:translateY(-.25em);min-width:1rem}
+.menu-card .row b{font-weight:400;text-align:right;max-width:62%}
+.uline{position:absolute;left:-2%;bottom:-.12em;width:104%;height:.32em;overflow:visible;pointer-events:none}
+.uline path{fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--u,0))}
+.statement .w.u{position:relative}
+.steam{position:absolute;right:calc(var(--gr) + 1.5rem);bottom:calc(100% + .6rem);width:90px;height:110px;pointer-events:none}
+.steam path{fill:none;stroke:rgba(251,244,234,.55);stroke-width:2;stroke-linecap:round;animation:rise 4.2s cubic-bezier(.4,0,.6,1) infinite;opacity:0}
+.steam path:nth-child(2){animation-delay:1.4s}.steam path:nth-child(3){animation-delay:2.8s}
+@keyframes rise{0%{opacity:0;transform:translate3d(0,24px,0) scaleY(.7)}30%{opacity:.9}100%{opacity:0;transform:translate3d(6px,-26px,0) scaleY(1.15)}}
+.hero-copy .r{position:relative}
+@media (max-width:900px){.menu-card{grid-column:1/13}.steam{display:none}}
+@media (prefers-reduced-motion:reduce){.uline path{stroke-dashoffset:0}.steam{display:none}.head .num{transform:rotate(-8deg)}}
+
+/* statement — Apple-style fill sweep */
+.statement{padding:clamp(7rem,14vw,12rem) 0 clamp(5rem,9vw,8rem)}
+.statement p{font-family:var(--display);font-weight:300;font-size:clamp(2.2rem,4.8vw,4.6rem);line-height:1.18;letter-spacing:-.02em;max-width:22ch;margin:0 auto;text-align:center;text-wrap:balance;font-variation-settings:"opsz" 144}
+.statement .w{--w:0;color:transparent;-webkit-text-fill-color:transparent;background-image:linear-gradient(90deg,var(--ink) 0 50%,#D7C8B6 50% 100%);background-size:200.5% 100%;background-position:calc(100% - var(--w) * 100%) 0;-webkit-background-clip:text;background-clip:text}
+.statement em{font-style:italic}
+.statement .k{display:block;text-align:center;margin-bottom:2rem}
+
+/* sketches — marker on paper, blended straight into the cream */
+.sk .im{background:var(--bg)}
+.sk img{object-fit:contain;mix-blend-mode:multiply}
+.sk figcaption{margin-top:.8rem;font-family:var(--mono);font-size:.74rem;color:var(--ink-3)}
+.brief .copy{grid-column:3/11;justify-self:center;margin-bottom:clamp(3rem,6vw,5rem)}
+.brief .copy .body{text-align:center;margin:0 auto;max-width:56ch}
+.brief .row1{align-items:end}
+.brief .s0{grid-column:1/7}.brief .s0 .im{aspect-ratio:1339/1002}
+.brief .s3{grid-column:7/13}.brief .s3 .im{aspect-ratio:1339/1002}
+.brief .row2{margin-top:clamp(2rem,4vw,3.5rem)}
+.brief .row2 .sk{grid-column:span 3}.brief .row2 .im{aspect-ratio:5/4}
+
+.ideas .trailer{grid-column:2/12}
+.ideas .trailer .im{aspect-ratio:641/312}
+.ideas .copy{grid-column:4/10;justify-self:center;margin:clamp(2.5rem,5vw,4rem) 0}
+.ideas .copy .body{text-align:center;margin:0 auto}
+.ideas .quad{row-gap:clamp(2rem,4vw,3.5rem)}.ideas .quad .sk{grid-column:span 6}.ideas .quad .im{aspect-ratio:4/3}
+
+/* feature tour — pinned, hotspots on the top-down render */
+.tour{height:380vh;position:relative}
+.tour-stage{position:sticky;top:0;min-height:100vh;display:flex;align-items:center;padding-top:5rem;padding-bottom:2rem}
+.tour-stage .g{width:100%;align-items:center}
+.feat{grid-column:1/5;list-style:none;counter-reset:f}
+.feat li{display:grid;grid-template-columns:2.4rem 1fr;align-items:baseline;padding:1.25rem 0;border-top:1px solid var(--rule);color:var(--ink-3);transition:color .7s var(--ease)}
+.feat li:last-child{border-bottom:1px solid var(--rule)}
+.feat li b{font-family:var(--display);font-weight:350;font-size:clamp(1.5rem,2.2vw,2.1rem);letter-spacing:-.01em;line-height:1.2;transition:transform .8s var(--spring);display:inline-block}
+.feat li span{font-family:var(--mono);font-size:.78rem}
+.feat li.on{color:var(--ink)}
+.feat li.on span{color:var(--accent)}
+.feat li.on b{transform:translateX(.35rem)}
+.feat-copy{margin-top:1.8rem;font-size:1rem;line-height:1.7;color:var(--ink-2);max-width:36ch}
+.shot{grid-column:5/13;position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:16/9;background:var(--espresso)}
+.shot .cam{position:absolute;inset:0;transform-origin:var(--ox,50%) var(--oy,50%);transform:scale(var(--z,1));transition:transform 1.6s var(--ease),transform-origin 1.6s var(--ease);will-change:transform}
+.hs{position:absolute;left:var(--x);top:var(--y);width:0;height:0}
+.hs i{position:absolute;left:-7px;top:-7px;width:14px;height:14px;border-radius:50%;background:#FBF4EA;box-shadow:0 0 0 4px rgba(200,87,27,.0);transform:scale(.6);opacity:.7;transition:transform .8s var(--bounce),opacity .5s var(--ease),background-color .5s var(--ease)}
+.hs i::after{content:"";position:absolute;inset:-9px;border-radius:50%;border:1.5px solid #FBF4EA;opacity:0}
+.hs em{position:absolute;left:16px;top:-12px;white-space:nowrap;font-style:normal;font-family:var(--mono);font-size:.74rem;color:#FBF4EA;background:rgba(36,23,15,.72);padding:.35rem .6rem;border-radius:999px;opacity:0;transform:translateX(-6px);transition:opacity .5s var(--ease),transform .8s var(--spring)}
+.hs.on i{transform:scale(1);opacity:1;background:var(--accent)}
+.hs.on i::after{animation:ring 2.4s var(--ease) infinite}
+.hs.on em{opacity:1;transform:none}
+@keyframes ring{0%{opacity:.9;transform:scale(.7)}100%{opacity:0;transform:scale(1.7)}}
+
+/* closing render */
+.closer{position:relative;height:110vh;overflow:hidden}
+.closer img{position:absolute;inset:-8% 0;height:116%;will-change:transform}
+.closer .cap{position:absolute;left:var(--gl);bottom:2rem;color:rgba(251,244,234,.8);z-index:2}
+
+/* sign-off */
+footer.sign-off{background:var(--espresso);color:var(--cream)}
+footer .glyph{width:clamp(90px,9vw,130px);height:auto;aspect-ratio:379/373;object-fit:contain}
+footer .label{color:rgba(243,236,225,.55)}
+footer .word{font-family:var(--display);font-style:italic;font-weight:300;font-size:clamp(6rem,16vw,15rem);line-height:.9;letter-spacing:-.04em;font-variation-settings:"opsz" 144}
+footer .tag{font-family:var(--display);font-size:clamp(1.2rem,1.8vw,1.6rem);font-weight:300;color:rgba(243,236,225,.75)}
+
+@media (max-width:900px){
+  .hero-copy .r{justify-self:start;text-align:left}.hero .r p{margin-left:0}
+  .brief .row2 .sk{grid-column:span 6!important}.ideas .quad .sk{grid-column:1/13!important}
+  .tour{height:auto}.tour-stage{position:relative;display:block}
+  .feat{margin-bottom:2rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .statement .w{--w:1!important;background-position:0 0!important}
+  .hs i,.hs em{opacity:1!important;transform:none!important}
+}
+</style>
+</head>
+<body>
+<script>/* first paint = last frame of the menu */
+document.documentElement.classList.add('js');   // reveal states apply before the first paint, so nothing flashes in early
+(() => { let c = null; try { c = JSON.parse(sessionStorage.getItem('gridCircle') || 'null'); } catch (e) {}
+  if (!c || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  sessionStorage.removeItem('gridCircle'); document.documentElement.classList.add('hand', 'hand-chrome');
+  const o = document.createElement('div'); o.id = 'handoff';
+  o.style.cssText = `position:fixed;z-index:300;pointer-events:none;left:${c.cx - c.d / 2}px;top:${c.cy - c.d / 2}px;width:${c.d}px;height:${c.d}px;border-radius:50%;background:#6b3b1d url(${c.img}) center/cover`;
+  document.body.appendChild(o); window.__hand = c; })();
+</script>
+<a class="skip" href="#main">Skip to content</a>
+<div class="rail" aria-hidden="true"><i id="railFill"></i></div>
+<nav class="site" aria-label="Sections">
+  <i class="secbar" id="secbar" aria-hidden="true"></i>
+  <div class="chapter off" id="chapter" aria-hidden="true"><span class="n" id="chN">01</span><span class="t"><span id="chT"></span></span></div>
+  <a class="brand" id="back" href="index.html" aria-label="Back to selection menu"><span class="mk" aria-hidden="true"><i class="mark" id="mark"></i><i class="arw"><svg viewBox="0 0 14 14"><path d="M12 7H2M6.5 2.5 2 7l4.5 4.5"/></svg></i></span><span class="roll" aria-hidden="true"><span>Bowen Ye<span class="crumb">&nbsp;/ Cobi</span></span><span class="r2">Back to selection</span></span></a>
+  <div class="links"><a href="#brief">Brief</a><a href="#ideas">Ideas</a><a href="#final">Final design</a></div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-media" id="heroWrap"><img id="heroImg" src="img/cobi/hero.jpg" alt="Cobi, a wooden coffee bike, parked on grass at sunset" width="1920" height="1080" fetchpriority="high" decoding="async"></div>
+  <div class="hero-copy wrap g" id="heroCopy">
+    <div class="l"><span class="mono kick rv">Coffee bike · Virginia Tech Recovery Community</span><h1 class="mask"><span>Cobi</span></h1></div>
+    <div class="r rv" style="--d:250ms"><svg class="steam" viewBox="0 0 90 110" aria-hidden="true"><path d="M30 100c-10-14 10-22 0-38s8-24 2-40"/><path d="M48 100c-10-14 10-22 0-38s8-24 2-40"/><path d="M66 100c-10-14 10-22 0-38s8-24 2-40"/></svg><p>A warm coffee station wherever you go.</p></div>
+  </div>
+</header>
+
+<main id="main">
+<section class="statement wrap" id="statement">
+  <span class="mono k rv">The idea</span>
+  <p id="stmt">A coffee bike that feels welcoming, with a reasonable amount of storage.</p>
+</section>
+<section class="overview wrap" aria-label="Project overview"><div class="g">
+  <p class="sum rv">A welcoming mobile coffee station: modular storage, two water dispensers, cup holders and a fold-up counter that doubles the workspace.</p>
+  <div class="menu-card rv" style="--d:120ms" role="list" aria-label="Project details"><h3>Cobi</h3><span class="sub">Project details</span>
+    <div class="row" role="listitem"><span>Client</span><i></i><b>Virginia Tech Recovery Community</b></div>
+    <div class="row" role="listitem"><span>Product</span><i></i><b>Coffee bike</b></div>
+    <div class="row" role="listitem"><span>Team</span><i></i><b>Team project</b></div>
+    <div class="row" role="listitem"><span>Scope</span><i></i><b>Storage, sketching, 3D modelling, rendering</b></div>
+  </div>
+</div></section>
+
+<!-- 01 BRIEF -->
+<section class="sec brief" id="brief" data-chapter="Brief" style="padding-top:clamp(3rem,6vw,5rem)"><div class="wrap">
+  <div class="head"><div class="num">01</div><h2 class="title"><span>Brief</span></h2><p class="lead">We started with the storage unit, sketching to find interesting shapes.</p></div>
+  <div class="g"><div class="copy"><p class="body rv">In this project, we designed a coffee bike for the Virginia Tech Recovery Community. We wanted our coffee bike to be welcoming, with a reasonable amount of storage, so we started sketching our storage unit to develop some interesting shapes.</p></div></div>
+  <div class="g row1">
+    <figure class="sk s0 rv"><div class="im"><img loading="lazy" decoding="async" src="img/cobi/storage-0.jpg" alt="Marker sketch of a curved storage unit"></div><figcaption>01</figcaption></figure>
+    <figure class="sk s3 rv" style="--d:120ms"><div class="im"><img loading="lazy" decoding="async" src="img/cobi/storage-3.jpg" alt="Marker sketch of a stacked storage unit"></div><figcaption>02</figcaption></figure>
+  </div>
+  <div class="g row2">
+    <figure class="sk rv"><div class="im"><img loading="lazy" decoding="async" src="img/cobi/storage-1.jpg" alt="Storage sketch 03"></div><figcaption>03</figcaption></figure>
+    <figure class="sk rv" style="--d:90ms"><div class="im"><img loading="lazy" decoding="async" src="img/cobi/storage-2.jpg" alt="Storage sketch 04"></div><figcaption>04</figcaption></figure>
+    <figure class="sk rv" style="--d:180ms"><div class="im"><img loading="lazy" decoding="async" src="img/cobi/storage-5.jpg" alt="Storage sketch 05"></div><figcaption>05</figcaption></figure>
+    <figure class="sk rv" style="--d:270ms"><div class="im"><img loading="lazy" decoding="async" src="img/cobi/storage-6.jpg" alt="Storage sketch 06"></div><figcaption>06</figcaption></figure>
+  </div>
+</div></section>
+
+<!-- 02 MORE IDEAS -->
+<section class="sec ideas" id="ideas" data-chapter="More ideas"><div class="wrap">
+  <div class="head"><div class="num">02</div><h2 class="title"><span>More ideas</span></h2><p class="lead">What if the work space could grow? A fold-up table.</p></div>
+  <div class="g"><figure class="sk trailer clip"><div class="im"><img loading="lazy" decoding="async" src="img/cobi/trailer.jpg" alt="Sketch of the bike with a fold-out table, a lid that folds up to show advertising, and a front basket"></div></figure></div>
+  <div class="g"><div class="copy"><p class="body rv">At this stage, we started drawing more sketches and realized it might be cool to extend our work space with a fold-up table.</p></div></div>
+  <div class="g quad">
+    <figure class="sk rv"><div class="im"><img loading="lazy" decoding="async" src="img/cobi/storage-4.jpg" alt="Sketch of a lid folding up"></div><figcaption>Fold-up lid</figcaption></figure>
+    <figure class="sk rv" style="--d:90ms"><div class="im"><img loading="lazy" decoding="async" src="img/cobi/bike-1.jpg" alt="Annotated sketch of the storage unit"></div><figcaption>Storage layout 01</figcaption></figure>
+    <figure class="sk rv" style="--d:180ms"><div class="im"><img loading="lazy" decoding="async" src="img/cobi/bike-2.jpg" alt="Annotated marker sketch of the storage unit"></div><figcaption>Storage layout 02</figcaption></figure>
+    <figure class="sk rv" style="--d:270ms"><div class="im"><img loading="lazy" decoding="async" src="img/cobi/bike-3.jpg" alt="Annotated sketch of a rounded storage unit"></div><figcaption>Storage layout 03</figcaption></figure>
+  </div>
+</div></section>
+
+<!-- 03 FINAL DESIGN — feature tour -->
+<section class="tour" id="final" data-chapter="Final design">
+  <div class="tour-stage wrap">
+    <div style="width:100%">
+      <div class="head" style="margin-bottom:clamp(1.5rem,4vh,3rem)"><div class="num">03</div><h2 class="title"><span>Final design</span></h2></div>
+      <div class="g">
+        <div class="feat-wrap" style="grid-column:1/5">
+          <ol class="feat" id="feat">
+            <li data-i="0"><span>01</span><b>Multiple storages</b></li>
+            <li data-i="1"><span>02</span><b>Two water dispensers</b></li>
+            <li data-i="2"><span>03</span><b>Cup holders</b></li>
+            <li data-i="3"><span>04</span><b>Fold-up table</b></li>
+          </ol>
+          <p class="feat-copy">With some adjustments, the final design lands on a coffee bike with multiple storages, two water dispensers, cup holders and a fold-up table that extends the work space.</p>
+        </div>
+        <div class="shot" id="shot">
+          <div class="cam" id="cam">
+            <img loading="lazy" decoding="async" src="img/cobi/top.jpg" alt="Top-down render of Cobi showing its storage, water dispensers, cups and fold-out table">
+            <div class="hs" style="--x:49%;--y:44%"><i></i><em>Storage</em></div>
+            <div class="hs" style="--x:66%;--y:49%"><i></i><em>Water dispensers</em></div>
+            <div class="hs" style="--x:61%;--y:84%"><i></i><em>Cup holders</em></div>
+            <div class="hs" style="--x:31%;--y:30%"><i></i><em>Fold-up table</em></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="closer" id="closer" aria-label="Cobi render">
+  <img id="closerImg" loading="lazy" decoding="async" src="img/cobi/hero.jpg" alt="Cobi, the wooden coffee bike, parked on grass at sunset">
+  <span class="mono cap">Cobi — final render</span>
+</section>
+</main>
+
+<footer class="sign-off wrap">
+  <div class="sign">
+    <img class="glyph rv" src="img/cobi/cover-lines-o.png" alt="" aria-hidden="true" width="379" height="373">
+    <div class="label rv">Thank you</div>
+    <h2 class="word mask"><span>Cobi</span></h2>
+    <p class="tag rv">A warm coffee station wherever you go.</p>
+  </div>
+  <div class="meta"><span>Designed by Bowen Ye</span><span>Coffee bike for the Virginia Tech Recovery Community</span><span>Industrial design</span></div>
+</footer>
+
+<script>
+window.PROJECT = {
+  id: 'cobi', thumb: 'img/thumbs/cobi.jpg',
+  shapes: [{ r: '50%' }, { r: '50% 50% 50% 0' }, { r: '50% 0 50% 50%' }, { r: '50% 50% 0 50%' }],
+};
+</script>
+<script src="shared/ui.js"></script>
+<script>
+(() => {
+  const { $, $$, set, clamp01, smooth, reduce } = UI;
+  const heroImg = $('#heroImg'), heroCopy = $('#heroCopy');
+  UI.onScroll((y, vh) => {
+    if (reduce || y > vh * 1.2) return;
+    set(heroImg, 'transform', `scale(${(1.02 + y / vh * .1).toFixed(4)})`);
+    set(heroCopy, 'transform', `translate3d(0,${(-y * .25).toFixed(1)}px,0)`);
+    set(heroCopy, 'opacity', (1 - clamp01(y / (vh * .7))).toFixed(3));
+  });
+
+  /* statement: hard-edge fill sweep, word by word (no colour mixing → no muddy in-between tones) */
+  const stmt = $('#stmt');
+  stmt.innerHTML = stmt.textContent.split(' ').map(w => w.startsWith('welcoming') ? `<span class="w u">${w}<svg class="uline" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 7 C 20 3, 40 9, 60 5 S 90 4, 98 6"/></svg></span>` : `<span class="w">${w}</span>`).join(' ');
+  const uline = $('#stmt .uline');
+  const words = $$('#stmt .w'), st = UI.track($('#statement'));
+  UI.onScroll((y, vh) => {
+    if (reduce) return;
+    const p = clamp01((y + vh * .85 - st.t) / (st.h * .9)) * (words.length + .5);
+    words.forEach((w, i) => set(w, '--w', clamp01(p - i).toFixed(3)));
+    set(uline, '--u', smooth(clamp01((p - uIx - 1) / 1.6)).toFixed(3));
+  });
+  const uIx = words.findIndex(w => w.classList.contains('u'));
+
+  /* feature tour: list + hotspots + a slow camera push toward the active feature */
+  const tour = UI.track($('#final')), lis = $$('#feat li'), hs = $$('#shot .hs'), cam = $('#cam');
+  let cur = -1;
+  const show = i => {
+    if (i === cur) return; cur = i;
+    lis.forEach((l, k) => l.classList.toggle('on', k === i)); hs.forEach((h, k) => h.classList.toggle('on', k === i));
+    if (i < 0){ cam.style.setProperty('--z', 1); return; }
+    const s = hs[i].style; cam.style.setProperty('--ox', s.getPropertyValue('--x')); cam.style.setProperty('--oy', s.getPropertyValue('--y')); cam.style.setProperty('--z', reduce ? 1 : 1.14);
+  };
+  UI.onScroll((y, vh) => {
+    const p = y - tour.t; if (p < -vh || p > tour.h){ return; }
+    const f = clamp01(p / (tour.h - vh));
+    show(f < .04 ? -1 : Math.min(3, Math.floor((f - .04) / .96 * 4)));
+  });
+
+  /* closing render: gentle parallax */
+  const cl = UI.track($('#closer')), ci = $('#closerImg');
+  UI.onScroll((y, vh) => { if (reduce) return; const p = (y + vh - cl.t) / (cl.h + vh); if (p < 0 || p > 1) return; set(ci, 'transform', `translate3d(0,${((p - .5) * -12).toFixed(2)}%,0)`); });
+})();
+</script>
+</body>
+</html>

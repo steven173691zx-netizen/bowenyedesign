@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>/* arriving from the menu: paint the menu's wipe colour from the very first frame */try{const g=JSON.parse(sessionStorage.getItem('gridCircle')||'null');if(g&&g.bg)document.documentElement.style.background=g.bg}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chess Stool — National Gallery of Art · Bowen Ye</title>
+<meta name="description" content="Chess Stool — a seat for thinkers. A tool-free joinery stool for the National Gallery of Art, built from square and circle pieces. Industrial design by Bowen Ye.">
+<meta property="og:title" content="Chess Stool — Bowen Ye">
+<meta property="og:description" content="A seat for thinkers.">
+<meta property="og:image" content="img/chess/bw/hero.jpg">
+<meta name="theme-color" content="#0D0D0C">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='1' y='1' width='7' height='7' fill='%23121212'/%3E%3Ccircle cx='11.5' cy='11.5' r='3.5' fill='%232E5E3B'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..800;1,6..96,400..600&family=IM+Fell+English:ital@0;1&family=Geist:wght@300;400;500&family=Geist+Mono:wght@400&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..800;1,6..96,400..600&family=IM+Fell+English:ital@0;1&family=Geist:wght@300;400;500&family=Geist+Mono:wght@400&display=swap"></noscript>
+<link rel="stylesheet" href="shared/ui.css">
+<style>
+/* ── Chess Stool: a silent picture · silver on black · Bodoni title cards · intertitles · iris, flicker, scratches ── */
+:root{
+  --bg:#0D0D0C; --ink:#E9E6DD; --ink-2:rgba(233,230,221,.72); --ink-3:rgba(233,230,221,.46); --rule:rgba(233,230,221,.16);
+  --accent:#F3EFE4; --on-accent:#0D0D0C; --nav-bg:#0D0D0C;
+  --display:"Bodoni Moda","Didot","Bodoni 72",serif; --fell:"IM Fell English","Iowan Old Style",Georgia,serif;
+  --frame:rgba(233,230,221,.55);
+}
+body{background:var(--bg)}
+.mono{letter-spacing:.12em}
+
+/* intertitle: every section head is a title card in an ornamental frame */
+.head{position:relative;max-width:min(860px,100%);margin-left:auto;margin-right:auto;padding:clamp(2.6rem,5vw,4.2rem) clamp(1.6rem,5vw,4.5rem) clamp(2.4rem,4.5vw,3.8rem);
+  border:1px solid var(--frame);outline:1px solid rgba(233,230,221,.2);outline-offset:7px}
+.head::before,.head::after{content:"";position:absolute;width:14px;height:14px;border:1px solid var(--frame);transform:rotate(45deg);background:var(--bg)}
+.head::before{left:-8px;top:calc(50% - 7px)}.head::after{right:-8px;top:calc(50% - 7px)}
+.head .num{font-family:var(--display);font-style:italic;letter-spacing:.2em}
+.head .title{font-family:var(--display);font-weight:500;text-transform:uppercase;font-size:clamp(2.1rem,4.4vw,3.9rem);letter-spacing:.14em;line-height:1.05;font-variation-settings:"opsz" 96}
+.head .lead{font-family:var(--fell);font-style:italic;font-size:clamp(1.25rem,1.9vw,1.6rem);color:var(--ink-2);line-height:1.45}
+.head .lead::before{content:"~ ";opacity:.5}.head .lead::after{content:" ~";opacity:.5}
+
+/* opening: film leader countdown → iris opens on the shot → iris closes as you scroll */
+.hero{position:relative;height:210vh}
+.hero-stage{position:sticky;top:0;height:100vh;min-height:560px;overflow:hidden;background:var(--bg)}
+.hero-media{position:absolute;inset:0;overflow:hidden}
+.hero-media .push,.hero-media .iw{position:absolute;inset:0}
+.hero-media img{will-change:transform;transform-origin:52% 55%;object-position:52% 50%}
+.hero-media::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(115% 95% at 52% 52%,rgba(13,13,12,0) 38%,rgba(13,13,12,.55) 72%,rgba(13,13,12,.95)),linear-gradient(90deg,rgba(13,13,12,.82),rgba(13,13,12,.35) 34%,rgba(13,13,12,0) 55%)}
+.gatef{position:absolute;inset:clamp(10px,1.4vw,18px);border-radius:clamp(14px,2vw,28px);box-shadow:0 0 0 60px var(--bg);pointer-events:none;z-index:2}
+.hero-copy{position:absolute;z-index:3;left:var(--gl);top:50%;transform:translateY(-46%);max-width:min(40rem,46vw);will-change:transform,opacity}
+.pres{display:flex;align-items:center;gap:1rem;font-family:var(--display);font-style:italic;font-size:clamp(1rem,1.3vw,1.2rem);letter-spacing:.24em;text-transform:uppercase;color:var(--ink-2)}
+.pres::before,.pres::after{content:"";width:2.6rem;height:1px;background:var(--frame)}
+.hero h1{margin:1.6rem 0 1.4rem;font-family:var(--display);font-weight:600;text-transform:uppercase;font-size:clamp(3rem,6.4vw,7rem);line-height:.92;letter-spacing:.04em;font-variation-settings:"opsz" 96}
+.hero h1 .ln{display:block;white-space:nowrap}
+.hero h1 .ln+.ln{font-style:italic;font-weight:400;letter-spacing:.02em;text-transform:none;padding-left:.5em}
+.hero h1 .c{display:inline-block;opacity:0;transition:opacity .9s steps(4,end);transition-delay:calc(var(--i) * 60ms + 150ms)}
+.hero h1.in .c{opacity:1}
+.hero .tag{font-family:var(--fell);font-style:italic;font-size:clamp(1.3rem,2vw,1.8rem);color:var(--ink)}
+.hero .rule{display:block;width:min(22rem,70%);height:9px;margin-top:1.6rem;background:linear-gradient(var(--frame),var(--frame)) 0 0/100% 1px no-repeat,linear-gradient(var(--frame),var(--frame)) 0 100%/100% 1px no-repeat}
+html.exiting .hero .rule{opacity:0!important;transition:opacity .25s ease!important}
+.leader{position:absolute;inset:0;z-index:6;display:grid;place-items:center;background:#1a1a18;opacity:0;pointer-events:none}
+.leader.on{opacity:1}
+.leader .dial{position:relative;width:min(56vmin,520px);aspect-ratio:1;border-radius:50%;border:2px solid rgba(233,230,221,.75);display:grid;place-items:center;overflow:hidden}
+.leader .dial::before{content:"";position:absolute;inset:-1px;border-radius:50%;background:conic-gradient(rgba(233,230,221,.16) calc(var(--a) * 1turn),transparent 0)}
+.leader .dial::after{content:"";position:absolute;inset:9%;border-radius:50%;border:1px solid rgba(233,230,221,.5)}
+.leader .x{position:absolute;inset:-30%;background:linear-gradient(rgba(233,230,221,.45),rgba(233,230,221,.45)) 50% 0/1px 100% no-repeat,linear-gradient(90deg,rgba(233,230,221,.45),rgba(233,230,221,.45)) 0 50%/100% 1px no-repeat}
+.leader b{position:relative;font-family:var(--display);font-weight:500;font-size:min(30vmin,280px);line-height:1;color:var(--ink)}
+@property --a{syntax:"<number>";inherits:false;initial-value:0}
+
+/* film texture */
+.grain{position:fixed;left:-200px;top:-200px;width:calc(100% + 200px);height:calc(100% + 200px);z-index:60;pointer-events:none;opacity:.09;background-size:200px 200px;animation:grain 1s steps(1) infinite;will-change:transform;contain:strict}
+@keyframes grain{0%{transform:translate(0,0)}12.5%{transform:translate(86px,143px)}25%{transform:translate(171px,37px)}37.5%{transform:translate(29px,114px)}50%{transform:translate(129px,186px)}62.5%{transform:translate(57px,71px)}75%{transform:translate(157px,100px)}87.5%{transform:translate(14px,171px)}100%{transform:translate(0,0)}}
+.film-fx{position:fixed;inset:0;width:100%;height:100%;z-index:61;pointer-events:none}
+.flick{position:fixed;inset:0;z-index:58;pointer-events:none;background:#000;opacity:0;will-change:opacity}
+.vig{position:fixed;inset:0;z-index:57;pointer-events:none;background:radial-gradient(120% 100% at 50% 50%,rgba(0,0,0,0) 62%,rgba(0,0,0,.42))}
+html.exiting .film-fx,html.exiting .flick,html.exiting .leader{opacity:0!important}
+html.exiting .hero-stage{overflow:visible;background:transparent}
+html.exiting .gatef{opacity:0}
+html.exiting .hero h1 .c{opacity:0;transition:opacity .3s ease;transition-delay:0ms}
+
+/* projected frames: rounded gate corners, soft burnt edges */
+.shot{position:relative;overflow:hidden;border-radius:clamp(10px,1.2vw,16px);background:#1c1b19}
+.shot::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 clamp(30px,5vw,70px) rgba(0,0,0,.55)}
+.shot figcaption{position:absolute;left:1rem;bottom:.8rem;z-index:2;font-family:var(--fell);font-style:italic;font-size:1rem;color:var(--ink-2)}
+
+/* ── the picture evolves: silent B&W → two-strip Technicolor → faded colour TV → today ── */
+:root{--e1:0;--e2:0;--e3:0;--fx:1}
+.shot .L{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shot .L1{opacity:var(--e1)}.shot .L2{opacity:var(--e2)}.shot .L3{opacity:var(--e3)}
+.clip>img.L{transform:scale(calc(1.12 - .12 * var(--p)));transform-origin:50% 60%}
+.grain{opacity:calc(.09 * var(--fx))!important}
+.vig{opacity:var(--fx)}
+.era{position:fixed;z-index:62;left:var(--gl);bottom:1rem;display:flex;align-items:center;gap:.8rem;padding:.5rem .8rem .5rem .55rem;border-radius:999px;background:rgba(13,13,12,.82);border:1px solid var(--rule);font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);pointer-events:none;opacity:var(--eo,0);transition:opacity .6s var(--ease)}
+.era .bars{display:flex;width:56px;height:14px;border-radius:2px;overflow:hidden;position:relative}
+.era .bars i{flex:1;background:var(--g)}
+.era .bars b{position:absolute;inset:0;display:flex;opacity:var(--bc,0)}
+.era .bars b i{background:var(--c)}
+.era .lbl{position:relative;height:1.2em;overflow:hidden;min-width:26ch}
+.era .lbl span{position:absolute;left:0;top:0;white-space:nowrap;transition:transform .7s var(--ease),opacity .5s var(--ease);transform:translateY(110%);opacity:0}
+.era .lbl span.on{transform:none;opacity:1}
+.era .lbl span.up{transform:translateY(-110%);opacity:0}
+html.exiting .era{opacity:0!important}
+@media (max-width:900px){.era{left:50%;transform:translateX(-50%);bottom:.8rem;font-size:.6rem}.era .lbl{min-width:22ch}.pres{white-space:nowrap;letter-spacing:.18em}.pres::before,.pres::after{width:1.4rem}}
+
+/* brief — two museums: a square and a circle */
+.duo{display:flex;justify-content:center;align-items:center;gap:clamp(1rem,4vw,4rem);height:clamp(180px,22vw,300px);margin:clamp(3rem,6vw,5rem) auto}
+.duo .sq,.duo .ci{width:clamp(140px,17vw,240px);aspect-ratio:1;border:1px solid var(--ink);outline:1px solid rgba(233,230,221,.25);outline-offset:6px;display:grid;place-items:end center;padding-bottom:.9rem;font-family:var(--fell);font-style:italic;font-size:1.05rem;color:var(--ink-2);will-change:transform}
+.duo .ci{border-radius:50%}
+.duo .sq{transform:translate3d(calc(var(--m,0) * 22%),0,0)}
+.duo .ci{transform:translate3d(calc(var(--m,0) * -22%),0,0)}
+.brief .copy{grid-column:3/11;justify-self:center;margin-bottom:clamp(3rem,6vw,5rem)}
+.brief .copy .body{text-align:center;margin:0 auto;max-width:58ch}
+
+/* the first stool runs past like a strip of film */
+.strip{position:relative;background:#050505;padding:clamp(30px,3.2vw,46px) 0;overflow:hidden;margin:0 calc(var(--gr) * -1) 0 calc(var(--gl) * -1)}
+.strip::before,.strip::after{content:"";position:absolute;left:0;right:0;height:clamp(9px,1vw,13px);
+  background:repeating-linear-gradient(90deg,transparent 0 clamp(10px,1.1vw,14px),rgba(233,230,221,.82) clamp(10px,1.1vw,14px) clamp(24px,2.5vw,32px),transparent clamp(24px,2.5vw,32px) clamp(34px,3.6vw,46px));
+  -webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);transform:translate3d(var(--sx,0px),0,0)}
+.strip::before{top:clamp(10px,1.05vw,16px)}.strip::after{bottom:clamp(10px,1.05vw,16px)}
+.reel{display:flex;gap:clamp(14px,1.8vw,26px);justify-content:center;will-change:transform}
+.reel .shot{flex:0 0 auto;height:min(62vh,640px);aspect-ratio:1670/1980;border-radius:8px}
+.strip-cap{display:flex;justify-content:space-between;margin-top:1rem;font-family:var(--mono);font-size:.7rem;color:var(--ink-3)}
+
+/* failed idea — live super-ellipse, drawn like a lantern slide */
+.fail{align-items:center}
+.se{grid-column:1/6;display:flex;flex-direction:column;align-items:center}
+.se svg{width:min(100%,380px);aspect-ratio:1;overflow:visible}
+.se .ref{fill:none;stroke:var(--rule);stroke-width:1;vector-effect:non-scaling-stroke;stroke-dasharray:3 4}
+.se #sePath{fill:rgba(233,230,221,.05);stroke:var(--ink);stroke-width:1.4;vector-effect:non-scaling-stroke}
+.se .read{margin-top:1.4rem;font-family:var(--fell);font-style:italic;font-size:1.15rem;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.se .read b{color:var(--ink);font-weight:400}
+.fail .pics{grid-column:7/13;display:grid;gap:var(--gap)}
+.fail .pics .shot{aspect-ratio:16/9}
+.fail .copy{grid-column:1/13;margin-top:clamp(3rem,6vw,5rem);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap)}
+.fail .copy .body{grid-column:4/10;text-align:center}
+.stamp{display:inline-block;margin-top:1.8rem;padding:.55rem 1.1rem .45rem;border:2px solid rgba(233,230,221,.8);font-family:var(--display);font-weight:700;letter-spacing:.3em;text-transform:uppercase;font-size:.85rem;transform:rotate(-4deg) scale(var(--st,1.5));opacity:var(--so,0);transition:transform .5s cubic-bezier(.3,1.6,.5,1),opacity .2s}
+.stamp.in{--st:1;--so:1}
+
+/* final design — pinned 3D assembly */
+.asm{height:340vh;position:relative}
+.asm-stage{position:sticky;top:0;height:100vh;min-height:600px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);align-items:center;padding-top:4.5rem}
+.asm-copy{grid-column:1/5;align-self:center}
+.asm-copy .head{align-items:flex-start;text-align:left;margin:0 0 2.2rem;padding:0;border:0;outline:0;max-width:none}
+.asm-copy .head::before,.asm-copy .head::after{display:none}
+.asm-copy .head .num::after{margin-left:0}
+.asm-copy .head .lead{text-align:left;margin-left:0}
+.asm-swap{height:var(--sh,8rem);overflow:hidden;border-top:1px solid var(--frame)}
+.asm-swap>div{height:var(--sh,8rem);padding-top:1.2rem;transition:transform 1s var(--ease)}
+.asm-stage.b .asm-swap>div{transform:translateY(-100%)}
+.asm-swap .k{font-family:var(--display);font-style:italic;font-size:1.05rem;letter-spacing:.06em;color:var(--ink)}
+.asm-swap p{margin-top:.6rem;font-size:1.08rem;line-height:1.7;color:var(--ink-2);max-width:38ch}
+.asm-meter{display:flex;align-items:center;gap:1rem;margin-top:2rem;font-family:var(--mono);font-size:.72rem;color:var(--ink-3)}
+.asm-meter i{flex:1;max-width:160px;height:1px;background:var(--rule);position:relative;overflow:hidden}
+.asm-meter i::after{content:"";position:absolute;inset:0;background:var(--ink);transform-origin:0;transform:scaleX(var(--e,0))}
+.viewer{grid-column:5/13;position:relative;height:min(76vh,760px);cursor:grab;touch-action:pan-y}
+.viewer:active{cursor:grabbing}
+.viewer canvas{display:block;width:100%!important;height:100%!important}
+.viewer .hint{position:absolute;right:0;bottom:0;font-family:var(--mono);font-size:.72rem;color:var(--ink-3)}
+.viewer .fallback{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--mono);font-size:.8rem;color:var(--ink-3)}
+
+/* drawings + line-up */
+.sheet{align-items:end}
+.sheet .ex{grid-column:1/6;aspect-ratio:1;background:#E9E5DA;border-radius:6px}
+.sheet .ex img{object-fit:contain;mix-blend-mode:multiply;padding:6%}
+.sheet .lu{grid-column:6/13;aspect-ratio:16/9}
+.gallery{margin-top:clamp(4rem,8vw,7rem)}
+.gallery .hero2{grid-column:3/11;aspect-ratio:1}
+
+/* sign-off — THE END */
+footer.sign-off{background:var(--bg);color:var(--ink)}
+footer .glyph{width:min(460px,64vw);height:auto;aspect-ratio:1400/556;object-fit:contain;opacity:.75}
+footer .label{font-family:var(--display);font-style:italic;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-3)}
+footer .word{font-family:var(--display);font-weight:500;font-style:italic;font-size:clamp(5rem,13vw,12rem);line-height:.95;letter-spacing:.02em;padding:0 .3em;border-top:1px solid var(--frame);border-bottom:1px solid var(--frame)}
+footer .tag{font-family:var(--fell);font-style:italic;font-size:clamp(1.2rem,1.7vw,1.5rem);color:var(--ink-2)}
+
+@media (max-width:900px){
+  .hero-copy{max-width:none;right:var(--gr);top:auto;bottom:12vh;transform:none}
+  .hero-media::after{background:radial-gradient(115% 95% at 52% 40%,rgba(13,13,12,0) 30%,rgba(13,13,12,.6) 70%,rgba(13,13,12,.95)),linear-gradient(rgba(13,13,12,0) 35%,rgba(13,13,12,.9) 80%)}
+  .reel{justify-content:flex-start;padding-left:var(--gl)}
+  .reel .shot{height:52vh}
+  .asm{height:auto}.asm-stage{position:relative;height:auto;display:block;padding:4rem var(--gr) 4rem var(--gl)}
+  .viewer{height:70vh;margin-top:2rem}
+  .head::before,.head::after{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .grain{animation:none}.film-fx,.flick{display:none}.hero{height:100vh}
+  .hero h1 .c{opacity:1}.stamp{--st:1;--so:1}
+}
+.js .hero h1:not(.split){visibility:hidden}
+</style>
+</head>
+<body>
+<script>/* first paint = last frame of the menu */
+document.documentElement.classList.add('js');   // reveal states apply before the first paint, so nothing flashes in early
+(() => { let c = null; try { c = JSON.parse(sessionStorage.getItem('gridCircle') || 'null'); } catch (e) {}
+  if (!c || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  sessionStorage.removeItem('gridCircle'); document.documentElement.classList.add('hand', 'hand-chrome');
+  const o = document.createElement('div'); o.id = 'handoff';
+  o.style.cssText = `position:fixed;z-index:300;pointer-events:none;left:${c.cx - c.d / 2}px;top:${c.cy - c.d / 2}px;width:${c.d}px;height:${c.d}px;border-radius:50%;background:#2a2a28 url(${c.img}) center/cover`;
+  document.body.appendChild(o); window.__hand = c; })();
+</script>
+<a class="skip" href="#main">Skip to content</a>
+<div class="grain" id="grain" aria-hidden="true"></div><canvas class="film-fx" id="filmfx" aria-hidden="true"></canvas><i class="flick" id="flick" aria-hidden="true"></i><i class="vig" aria-hidden="true"></i>
+<div class="era" id="era" aria-hidden="true"><span class="bars"><i style="--g:#c9c9c9"></i><i style="--g:#b4b4b4"></i><i style="--g:#9d9d9d"></i><i style="--g:#888"></i><i style="--g:#717171"></i><i style="--g:#5c5c5c"></i><i style="--g:#474747"></i><b><i style="--c:#c0c0c0"></i><i style="--c:#c0c000"></i><i style="--c:#00c0c0"></i><i style="--c:#00c000"></i><i style="--c:#c000c0"></i><i style="--c:#c00000"></i><i style="--c:#0000c0"></i></b></span><span class="lbl"><span class="on">1927 · Silent picture</span><span>1935 · Two-strip colour</span><span>1972 · Colour TV</span><span>Today · Full colour</span></span></div>
+<div class="rail" aria-hidden="true"><i id="railFill"></i></div>
+<nav class="site" aria-label="Sections">
+  <i class="secbar" id="secbar" aria-hidden="true"></i>
+  <div class="chapter off" id="chapter" aria-hidden="true"><span class="n" id="chN">01</span><span class="t"><span id="chT"></span></span></div>
+  <a class="brand" id="back" href="index.html" aria-label="Back to selection menu"><span class="mk" aria-hidden="true"><i class="mark" id="mark"></i><i class="arw"><svg viewBox="0 0 14 14"><path d="M12 7H2M6.5 2.5 2 7l4.5 4.5"/></svg></i></span><span class="roll" aria-hidden="true"><span>Bowen Ye<span class="crumb">&nbsp;/ Chess Stool</span></span><span class="r2">Back to selection</span></span></a>
+  <div class="links"><a href="#brief">Brief</a><a href="#ideas">Ideas</a><a href="#final">Final design</a></div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-stage" id="heroStage">
+    <div class="hero-media" id="heroWrap"><div class="push" id="push"><div class="iw" id="iw"><img id="heroImg" src="img/chess/bw/hero.jpg" alt="The Chess Stool on a wooden floor, striped with light through window blinds, in black and white" width="1800" height="1012" fetchpriority="high" decoding="async"></div></div></div>
+    <i class="gatef" aria-hidden="true"></i>
+    <div class="hero-copy" id="heroCopy">
+      <span class="pres rv">Bowen Ye presents</span>
+      <h1 id="ttl" aria-label="The Chess Stool"><span class="ln">The Chess</span><span class="ln">Stool</span></h1>
+      <p class="tag rv" style="--d:700ms">“A seat for thinkers.”</p>
+      <i class="rule rv" style="--d:900ms" aria-hidden="true"></i>
+    </div>
+    <div class="leader" id="leader" aria-hidden="true"><div class="dial" id="dial"><i class="x"></i><b id="ldN">3</b></div></div>
+  </div>
+</header>
+
+<main id="main">
+<section class="overview wrap" aria-label="Project overview"><div class="g">
+  <p class="sum rv">A tool-free joinery stool whose square and circle pieces stand for the two buildings of the National Gallery of Art.</p>
+  <dl class="rv" style="--d:120ms"><dt>Client</dt><dd>National Gallery of Art, Washington</dd><dt>Product</dt><dd>Gallery stool</dd><dt>Team</dt><dd>Team project</dd><dt>Scope</dt><dd>Research, concept, joinery, 3D modelling, rendering</dd></dl>
+</div></section>
+<!-- 01 BRIEF -->
+<section class="sec brief" id="brief" data-chapter="Brief"><div class="wrap">
+  <div class="head"><div class="num">Reel I</div><h2 class="title"><span>Brief</span></h2><p class="lead">Two museums with two different styles became a square and a circle.</p></div>
+  <div class="duo" id="duo" aria-hidden="true"><div class="sq">Square</div><div class="ci">Circle</div></div>
+  <div class="g"><div class="copy"><p class="body rv">In this project, we designed a stool for the National Gallery of Art in Washington. From our research, we noticed that it is composed of two different museums with two different styles, so we decided to use the square and the circle as the inspiration for our very first stool design.</p></div></div>
+  <div class="strip" id="strip">
+    <div class="reel" id="reel">
+      <figure class="shot"><img loading="lazy" decoding="async" src="img/chess/bw/first-3.jpg" alt="First stool design, side view"><img class="L L1" loading="lazy" decoding="async" src="img/chess/era/first-3-ts.jpg" alt="" aria-hidden="true"><img class="L L2" loading="lazy" decoding="async" src="img/chess/era/first-3-70.jpg" alt="" aria-hidden="true"></figure>
+      <figure class="shot"><img loading="lazy" decoding="async" src="img/chess/bw/first-2.jpg" alt="First stool design, exploded"><img class="L L1" loading="lazy" decoding="async" src="img/chess/era/first-2-ts.jpg" alt="" aria-hidden="true"><img class="L L2" loading="lazy" decoding="async" src="img/chess/era/first-2-70.jpg" alt="" aria-hidden="true"></figure>
+      <figure class="shot"><img loading="lazy" decoding="async" src="img/chess/bw/first-1.jpg" alt="Render of the first stool design"><img class="L L1" loading="lazy" decoding="async" src="img/chess/era/first-1-ts.jpg" alt="" aria-hidden="true"><img class="L L2" loading="lazy" decoding="async" src="img/chess/era/first-1-70.jpg" alt="" aria-hidden="true"></figure>
+    </div>
+  </div>
+  <div class="strip-cap"><span>Reel 1 — the first stool</span><span>Square + circle</span></div>
+</div></section>
+
+<!-- 02 FAILED IDEA -->
+<section class="sec" id="ideas" data-chapter="Failed idea"><div class="wrap">
+  <div class="head"><div class="num">Reel II</div><h2 class="title"><span>Failed idea</span></h2><p class="lead">Funky super-ellipses, morphing from a squarish shape to a circle.</p></div>
+  <div class="g fail" id="fail">
+    <div class="se" aria-label="Super-ellipse morphing from square to circle as you scroll" role="img">
+      <svg viewBox="-1.15 -1.15 2.3 2.3"><rect class="ref" x="-1" y="-1" width="2" height="2"/><circle class="ref" r="1"/><path id="sePath" d=""/></svg>
+      <div class="read">|x|<sup>n</sup> + |y|<sup>n</sup> = 1 &nbsp;·&nbsp; n = <b id="seN">8.0</b></div>
+    </div>
+    <div class="pics">
+      <figure class="shot rv"><img loading="lazy" decoding="async" src="img/chess/bw/failed-1.jpg" alt="Super-ellipse stool render, assembled"><img class="L L1" loading="lazy" decoding="async" src="img/chess/era/failed-1-ts.jpg" alt="" aria-hidden="true"><img class="L L2" loading="lazy" decoding="async" src="img/chess/era/failed-1-70.jpg" alt="" aria-hidden="true"><img class="L L3" loading="lazy" decoding="async" src="img/chess/failed-1.jpg" alt="" aria-hidden="true"></figure>
+      <figure class="shot rv" style="--d:120ms"><img loading="lazy" decoding="async" src="img/chess/bw/failed-2.jpg" alt="Super-ellipse stool render, parts separated"><img class="L L1" loading="lazy" decoding="async" src="img/chess/era/failed-2-ts.jpg" alt="" aria-hidden="true"><img class="L L2" loading="lazy" decoding="async" src="img/chess/era/failed-2-70.jpg" alt="" aria-hidden="true"><img class="L L3" loading="lazy" decoding="async" src="img/chess/failed-2.jpg" alt="" aria-hidden="true"></figure>
+    </div>
+    <div class="copy"><div class="body rv">Our second stool was made of funky super-ellipses, from a squarish shape to a circle. This idea failed completely, because the structure would make the stool twist when people sit on it.<br><span class="stamp" id="stamp">Rejected</span></div></div>
+  </div>
+</div></section>
+
+<!-- 03 FINAL DESIGN — pinned assembly -->
+<section class="asm" id="final" data-chapter="Final design">
+  <div class="asm-stage wrap" id="asmStage">
+    <div class="asm-copy">
+      <div class="head"><div class="num">Reel III</div><h2 class="title"><span>Final design</span></h2><p class="lead">Chess as the inspiration.</p></div>
+      <div class="asm-swap" id="asmSwap">
+        <div><span class="k">Square and circle</span><p>It has both square and circle pieces, which represent the two different parts of the National Gallery of Art.</p></div>
+        <div><span class="k">Joinery, no tools</span><p>It is a joinery stool that can be assembled without any tools.</p></div>
+      </div>
+      <div class="asm-meter"><span>Assembled</span><i id="meter"></i><span>Exploded</span></div>
+    </div>
+    <div class="viewer" id="viewer"><span class="hint">Drag to rotate · scroll to take it apart</span></div>
+  </div>
+</section>
+
+<section class="sec" id="drawings" style="padding-top:clamp(3rem,6vw,5rem)"><div class="wrap">
+  <div class="g sheet">
+    <figure class="ex rv"><img loading="lazy" decoding="async" src="img/chess/bw/exploded.jpg" alt="Exploded technical drawing of the chess stool's layered pieces"></figure>
+    <figure class="lu shot rv" style="--d:120ms"><img loading="lazy" decoding="async" src="img/chess/bw/lineup.jpg" alt="Three views of the chess stool side by side"><img class="L L2" loading="lazy" decoding="async" src="img/chess/era/lineup-70.jpg" alt="" aria-hidden="true"><img class="L L3" loading="lazy" decoding="async" src="img/chess/lineup.jpg" alt="" aria-hidden="true"></figure>
+  </div>
+  <div class="g gallery"><figure class="hero2 shot clip"><img loading="lazy" decoding="async" src="img/chess/bw/hero-sq.jpg" alt="The Chess Stool"><img class="L L2" loading="lazy" decoding="async" src="img/chess/era/hero-70.jpg" alt="" aria-hidden="true"><img class="L L3" loading="lazy" decoding="async" src="img/chess/hero.jpg" alt="" aria-hidden="true"></figure></div>
+</div></section>
+</main>
+
+<footer class="sign-off wrap">
+  <div class="sign">
+    <img class="glyph rv" src="img/chess/lines-w.png" alt="" aria-hidden="true" width="1400" height="556">
+    <div class="label rv">Thank you</div>
+    <h2 class="word mask"><span>The End</span></h2>
+    <p class="tag rv">The Chess Stool — a seat for thinkers.</p>
+  </div>
+  <div class="meta"><span>Designed by Bowen Ye</span><span>Stool for the National Gallery of Art</span><span>Industrial design</span></div>
+</footer>
+
+<script>
+window.PROJECT = {
+  id: 'chess', thumb: 'img/thumbs/chess.jpg',
+  shapes: [{ r: '0' }, { r: '50%' }, { r: '0' }, { r: '50%' }],
+};
+</script>
+<script src="shared/ui.js"></script>
+<script>
+(() => {
+  const { $, $$, set, clamp01, smooth, reduce, ric } = UI;
+
+  /* ── a silent picture: leader → iris in → title card; scrolling irises out ── */
+  const html = document.documentElement, ttl = $('#ttl'), push = $('#push'), iw = $('#iw'), heroImg = $('#heroImg'), heroCopy = $('#heroCopy'), leader = $('#leader'), dial = $('#dial'), ldN = $('#ldN'), stageEl = $('#heroStage');
+  (() => { let i = 0; ttl.querySelectorAll('.ln').forEach(l => { l.innerHTML = [...l.textContent].map(ch => ch === ' ' ? ' ' : `<span class="c" style="--i:${i++}">${ch}</span>`).join(''); });  ttl.classList.add('split'); })();
+  const cold = !window.__hand && !reduce;
+  const IRIS = (r, cx = 52, cy = 55) => `circle(${r}% at ${cx}% ${cy}%)`;
+  if (cold){ leader.classList.add('on'); push.style.clipPath = IRIS(0); }
+  PROJECT.intro = () => {
+    if (!cold){ ttl.classList.add('in'); return; }
+    // three beats of film leader, a sweep per beat, then the iris opens on the shot
+    let n = 3; const beat = () => {
+      ldN.textContent = n;
+      dial.animate([{ '--a': 0 }, { '--a': 1 }], { duration: 330, easing: 'linear' });
+      if (--n > 0) setTimeout(beat, 330);
+      else setTimeout(() => {
+        leader.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160, easing: 'steps(3,end)', fill: 'forwards' }).finished.then(() => leader.classList.remove('on'));
+        const ia = push.animate([{ clipPath: IRIS(0) }, { clipPath: IRIS(82) }], { duration: 1500, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'forwards' });
+        ia.finished.then(() => { push.style.clipPath = 'none'; ia.cancel(); });
+        setTimeout(() => ttl.classList.add('in'), 650);
+      }, 330);
+    };
+    beat();
+  };
+  // the cold open holds the copy until the iris is open
+  if (cold) $$('.hero .rv').forEach(r => r.style.setProperty('--d', (parseInt(getComputedStyle(r).getPropertyValue('--d')) || 0) + 1500 + 'ms'));
+  UI.onScroll((y, vh) => {
+    if (reduce) return;
+    const p = clamp01(y / (vh * 1.1)); if (y > vh * 2.3) return;
+    set(heroImg, 'transform', `scale(${(1.02 + p * .1).toFixed(4)})`);
+    set(heroCopy, 'opacity', (1 - smooth(clamp01(p / .5))).toFixed(3));
+    set(heroCopy, 'translate', `0 ${(-p * 60).toFixed(1)}px`);
+    const r = 75 * (1 - smooth(clamp01((p - .3) / .7)));   // iris out
+    set(iw, 'clip-path', r >= 74.9 ? 'none' : IRIS(r.toFixed(2)));
+  });
+
+  /* ── projector: grain, flicker, dust, scratches, gate weave on the opening shot ── */
+  (() => { const c = document.createElement('canvas'); c.width = c.height = 200; const x = c.getContext('2d'), d = x.createImageData(200, 200);
+    for (let i = 0; i < d.data.length; i += 4){ const v = Math.random() * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; }
+    x.putImageData(d, 0, 0); $('#grain').style.backgroundImage = `url(${c.toDataURL()})`; })();
+  if (!reduce){
+    const fx = $('#filmfx'), fc = fx.getContext('2d'), flick = $('#flick');
+    let FW = 0, FH = 0, last = 0, scr = [], hair = null, heroOn = true;
+    const sz = () => { FW = Math.round(innerWidth * .5); FH = Math.round(innerHeight * .5); fx.width = FW; fx.height = FH; }; sz(); addEventListener('resize', sz);
+    const rnd = (a, b) => a + Math.random() * (b - a);
+    UI.onScroll((y, vh) => { heroOn = y < vh * 2.2; });
+    (function frame(t){
+      requestAnimationFrame(frame);
+      if (document.hidden || t - last < 41.6) return; last = t;   // 24 fps, like the projector
+      fc.clearRect(0, 0, FW, FH);
+      const K = 1 - Math.min(window.__era || 0, 3) / 3 * .9, n = Math.random() < .7 * K ? Math.floor(rnd(1, 5)) : 0;
+      for (let i = 0; i < n; i++){ const x = rnd(0, FW), y = rnd(0, FH), r = rnd(.4, 1.8), dark = Math.random() < .55;
+        fc.globalAlpha = rnd(.25, .6); fc.fillStyle = dark ? '#000' : '#F1ECE0'; fc.beginPath(); fc.ellipse(x, y, r * rnd(.6, 1.8), r, rnd(0, 3), 0, 6.283); fc.fill(); }
+      if (Math.random() < .08 * K && scr.length < 3) scr.push({ x: rnd(.05, .95) * FW, life: Math.floor(rnd(4, 30)), a: rnd(.08, .22), w: rnd(.4, 1), y0: rnd(-.2, .3) * FH, y1: rnd(.7, 1.2) * FH, dark: Math.random() < .3 });
+      scr = scr.filter(s => s.life-- > 0);
+      for (const s of scr){ s.x += rnd(-.7, .7); fc.globalAlpha = s.a * rnd(.6, 1); fc.fillStyle = s.dark ? '#000' : '#EFE9DC'; fc.fillRect(s.x, s.y0, s.w, s.y1 - s.y0); }
+      if (!hair && Math.random() < .01 * K) hair = { x: rnd(.1, .9) * FW, y: rnd(.1, .9) * FH, l: rnd(16, 50), c: rnd(-24, 24), life: Math.floor(rnd(2, 6)) };
+      if (hair){ fc.globalAlpha = .5; fc.strokeStyle = '#000'; fc.lineWidth = .7; fc.beginPath(); fc.moveTo(hair.x, hair.y); fc.quadraticCurveTo(hair.x + hair.c, hair.y + hair.l * .5, hair.x + hair.c * .3, hair.y + hair.l); fc.stroke(); if (--hair.life <= 0) hair = null; }
+      fc.globalAlpha = 1;
+      flick.style.opacity = ((Math.random() * .055 + (Math.random() < .03 ? .07 : 0)) * K).toFixed(3);
+      if (heroOn){ const j = Math.random() < .015 ? rnd(-3, 3) : 0; stageEl.style.transform = `translate3d(${rnd(-.5, .5).toFixed(2)}px,${(Math.sin(t / 700) * .7 + rnd(-.4, .4) + j).toFixed(2)}px,0)`; }
+    })(0);
+  }
+
+  /* ── colour arrives era by era as you scroll ── */
+  const root = document.documentElement, eraEl = $('#era'), eraL = $$('#era .lbl span'), barsB = $('#era .bars b');
+  let A = [0, 1, 2, 3], eNow = 0, eraIx = 0, footT = 1e9, eraHide = 0; window.__era = 0;
+  UI.onMeasure(() => { const vh = innerHeight, top = el => el.getBoundingClientRect().top + scrollY, fin = $('#final');
+    footT = top($('footer.sign-off'));
+    A = [top($('#strip')) - vh * .9, top($('#fail')) - vh * .45, top(fin), top(fin) + fin.offsetHeight - vh]; });
+  UI.onScroll((y, vh) => {
+    let e = 0; if (y >= A[3]) e = 3; else for (let i = 0; i < 3; i++) if (y >= A[i] && y < A[i + 1]) e = i + (y - A[i]) / (A[i + 1] - A[i]);
+    if (y < A[0]) e = 0;
+    const ok = y > vh * .9 && y < footT - vh * .75; set(eraEl, '--eo', ok ? 1 : 0); clearTimeout(eraHide); if (ok) eraHide = setTimeout(() => set(eraEl, '--eo', 0), 1400);
+    if (Math.abs(e - eNow) < .002) return; eNow = e; window.__era = e; window.__eraWake && window.__eraWake();
+    set(root, '--e1', clamp01(e).toFixed(3)); set(root, '--e2', clamp01(e - 1).toFixed(3)); set(root, '--e3', clamp01(e - 2).toFixed(3));
+    set(root, '--fx', (1 - clamp01(e / 3) * .85).toFixed(3));
+    set(barsB, '--bc', clamp01(e / 2).toFixed(3));
+    const ix = Math.min(3, Math.floor(e + .5));
+    if (ix !== eraIx){ eraL.forEach((l, k) => { l.classList.toggle('on', k === ix); l.classList.toggle('up', k < ix); }); eraIx = ix; }
+  });
+
+  /* reel 1: the strip runs through the gate as you scroll */
+  const strip = UI.track($('#strip')), stripEl = $('#strip'), reel = $('#reel');
+  UI.onScroll((y, vh) => { if (reduce) return; const p = (y + vh - strip.t) / (strip.h + vh); if (p < 0 || p > 1) return;
+    set(reel, 'transform', `translate3d(${((.5 - p) * 8).toFixed(2)}%,0,0)`); set(stripEl, '--sx', `${((.5 - p) * 420).toFixed(1)}px`); });
+  /* the rejected stamp lands */
+  new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting){ setTimeout(() => e.target.classList.add('in'), 450); o.disconnect(); } }), { threshold: 1 }).observe($('#stamp'));
+
+  /* brief: the square and the circle move toward each other */
+  const duo = UI.track($('#duo')), duoEl = $('#duo');
+  UI.onScroll((y, vh) => { if (reduce) return; const p = clamp01((y + vh * .9 - duo.t) / (vh * .7)); set(duoEl, '--m', smooth(p).toFixed(3)); });
+
+  /* failed idea: super-ellipse |x|^n + |y|^n = 1, n from 8 (squarish) to 2 (circle) */
+  const path = $('#sePath'), nOut = $('#seN'), fail = UI.track($('#fail'));
+  const se = n => { let d = ''; for (let i = 0; i <= 160; i++){ const t = i / 160 * Math.PI * 2, c = Math.cos(t), s = Math.sin(t);
+    const x = Math.sign(c) * Math.pow(Math.abs(c), 2 / n), y = Math.sign(s) * Math.pow(Math.abs(s), 2 / n); d += (i ? 'L' : 'M') + x.toFixed(4) + ' ' + y.toFixed(4); } return d + 'Z'; };
+  let lastN = 0;
+  const drawSE = n => { if (Math.abs(n - lastN) < .01) return; lastN = n; path.setAttribute('d', se(n)); nOut.textContent = n.toFixed(1); };
+  drawSE(8);
+  UI.onScroll((y, vh) => { if (reduce) return; const p = clamp01((y + vh * .8 - fail.t) / (fail.h * .9)); drawSE(8 - 6 * smooth(p)); });
+
+  /* ── 3D assembly (the real CAD model, 14 parts) — toon look shared with B.C ── */
+  const viewer = $('#viewer'), asm = UI.track($('#final')), stage = $('#asmStage'), meter = $('#meter'), swap = $('#asmSwap');
+  UI.onMeasure(() => { const h = Math.max(...[...swap.children].map(d => d.scrollHeight)); swap.style.setProperty('--sh', h + 'px'); });
+  let explode = 0, wakeCAD = () => {};
+  UI.onScroll((y, vh) => {
+    const p = y - asm.t; if (p < -vh || p > asm.h) return;
+    const f = clamp01(p / (asm.h - vh));
+    // assembled → exploded → held → re-assembled (it goes back together without tools)
+    const e = reduce ? .6 : f < .12 ? 0 : f < .5 ? smooth((f - .12) / .38) : f < .66 ? 1 : 1 - smooth((f - .66) / .3);
+    if (Math.abs(e - explode) > .001){ explode = e; wakeCAD(); }
+    set(meter, '--e', e.toFixed(3)); stage.classList.toggle('b', f > .58);
+  });
+
+  let cadP = null, started = false;
+  const addJS = src => new Promise(r => { const s = document.createElement('script'); s.src = src; s.async = true; s.onload = s.onerror = r; document.head.appendChild(s); });
+  const loadCAD = () => cadP || (cadP = addJS('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js').then(() => addJS('shared/chess-model.js')));
+  function initCAD(){
+    if (started) return; started = true;
+    if (!window.THREE || !window.CHESS_MODEL){ viewer.insertAdjacentHTML('beforeend', '<div class="fallback">3D viewer needs an internet connection</div>'); return; }
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75)); renderer.setClearColor(0x000000, 0);
+    viewer.prepend(renderer.domElement);
+    const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(28, 1, 1, 20000);
+    scene.add(new THREE.AmbientLight(0xffffff, .5)); const key = new THREE.DirectionalLight(0xffffff, 2.2); scene.add(key);
+    const ramp = new THREE.DataTexture(new Uint8Array([70, 150, 255]), 3, 1, THREE.RedFormat); ramp.minFilter = ramp.magFilter = THREE.NearestFilter; ramp.needsUpdate = true;
+    const GREY = new THREE.Color(0xD9D5CB), OAK = new THREE.Color(0xD6A86E);
+    const wood = new THREE.MeshToonMaterial({ color: 0xD9D5CB, gradientMap: ramp, side: THREE.DoubleSide });
+    const line = new THREE.LineBasicMaterial({ color: 0x121212, transparent: true, opacity: .55 });
+    const hullM = new THREE.MeshBasicMaterial({ color: 0x121212, side: THREE.BackSide });
+    const pivot = new THREE.Group(); scene.add(pivot);
+    const box = new THREE.Box3(), parts = [];
+    const jobs = CHESS_MODEL.map(p => () => {
+      const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(p.v, 3)); geo.setIndex(p.t); geo.computeVertexNormals(); geo.computeBoundingBox();
+      const flat = geo.toNonIndexed(); flat.computeVertexNormals();
+      const g = new THREE.Group(), c = geo.boundingBox.getCenter(new THREE.Vector3()), sz = geo.boundingBox.getSize(new THREE.Vector3());
+      const hull = new THREE.Mesh(geo, hullM), k = 1.6; hull.scale.set(1 + 2 * k / Math.max(sz.x, 1), 1 + 2 * k / Math.max(sz.y, 1), 1 + 2 * k / Math.max(sz.z, 1)); hull.position.set(c.x * (1 - hull.scale.x), c.y * (1 - hull.scale.y), c.z * (1 - hull.scale.z));
+      g.add(hull, new THREE.Mesh(flat, wood), new THREE.LineSegments(new THREE.EdgesGeometry(geo, 30), line));
+      pivot.add(g); parts.push({ g, c }); box.expandByObject(g);
+    });
+    let fit = 1, rotY = -.6, tY = -.6, rotX = .32, tX = .32, dist = 1200, ctr = new THREE.Vector3(), size = 600, dragging = false, lx = 0, ly = 0, visible = false, running = false, last = 0;
+    function finish(){
+      box.getCenter(ctr); size = box.getSize(new THREE.Vector3()).length();
+      parts.forEach(p => { p.g.position.set(0, 0, 0); p.dir = p.c.clone().sub(ctr); p.dir.y *= 1.6; });
+      pivot.position.copy(ctr).negate(); const holder = new THREE.Group(); scene.remove(pivot); holder.add(pivot); scene.add(holder); window.__holder = holder;
+      dist = size * 1.75; resize();
+      (renderer.compileAsync ? renderer.compileAsync(scene, camera) : Promise.resolve(renderer.compile(scene, camera))).then(() => wake());
+    }
+    const pump = dl => { do { jobs.shift()(); } while (jobs.length && dl.timeRemaining() > 4); jobs.length ? ric(pump, { timeout: 400 }) : ric(finish, { timeout: 400 }); };
+    ric(pump, { timeout: 400 });
+    function resize(){ const w = viewer.clientWidth, h = viewer.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); fit = 1 / Math.min(1, camera.aspect * 1.05); wake(); }
+    let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(resize, 120); });
+    viewer.addEventListener('pointerdown', e => { dragging = true; lx = e.clientX; ly = e.clientY; viewer.setPointerCapture(e.pointerId); });
+    viewer.addEventListener('pointermove', e => { if (!dragging) return; tY += (e.clientX - lx) * .008; tX = Math.max(-1.1, Math.min(1.1, tX + (e.clientY - ly) * .006)); lx = e.clientX; ly = e.clientY; wake(); });
+    viewer.addEventListener('pointerup', () => dragging = false);
+    new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible) wake(); }, { threshold: .05 }).observe(viewer);
+    function wake(){ if (!running && visible && window.__holder){ running = true; last = performance.now(); requestAnimationFrame(loop); } }
+    wakeCAD = wake; window.__eraWake = wake;
+    let ex = 0;
+    function loop(t){
+      const dt = Math.min((t - last) / 1000, .05), f = dt * 60; last = t;
+      if (!dragging && !reduce) tY += dt * .22;
+      rotY += (tY - rotY) * (1 - Math.pow(.88, f)); rotX += (tX - rotX) * (1 - Math.pow(.88, f));
+      ex += (explode - ex) * (1 - Math.pow(.86, f));
+      parts.forEach(p => p.g.position.copy(p.dir).multiplyScalar(ex * .62));
+      window.__holder.rotation.set(rotX, rotY, 0);
+      camera.position.set(0, 0, dist * fit * (1 + ex * .55)); camera.lookAt(0, 0, 0);
+      key.position.set(dist * .6, dist * .9, dist);
+      const ce = Math.min(1, Math.max(0, (window.__era || 0) - 2) / .8); wood.color.copy(GREY).lerp(OAK, ce);
+      renderer.render(scene, camera);
+      const settled = Math.abs(explode - ex) < .0005 && Math.abs(tX - rotX) < .001 && (reduce || dragging === false) && reduce;
+      if (visible && !settled) requestAnimationFrame(loop); else running = false;
+    }
+  }
+  addEventListener('load', () => setTimeout(() => loadCAD().then(() => ric(initCAD, { timeout: 2500 })), 1800));
+  new IntersectionObserver((es, o) => { if (es[0].isIntersecting){ o.disconnect(); loadCAD().then(initCAD); } }, { rootMargin: '150% 0px' }).observe(viewer);
+})();
+</script>
+</body>
+</html>
