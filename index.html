@@ -354,8 +354,8 @@ window.__THUMB = {'img/im-000.jpg':'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAA
 (function(){ var S = window.SITE || {}, T = S.text || {};
   document.querySelectorAll('[data-edit]').forEach(function(el){ var k = el.getAttribute('data-edit'), v = T[k]; if (v != null && k !== 'name') el.textContent = v; });
   window.__NAME = T.name || 'BOWEN YE';
-  /* Edit mode exists only on your machine; it is not part of what gets published */
-  if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) || location.protocol === 'file:'){ var e = document.createElement('script'); e.src = 'shared/edit.js'; document.body.appendChild(e); }
+  /* Edit mode loads on your machine, or anywhere when the address ends in #edit */
+  if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) || location.protocol === 'file:' || location.hash === '#edit'){ var e = document.createElement('script'); e.src = 'shared/edit.js'; document.body.appendChild(e); }
 })();
 </script>
 <script src="shared/hero.js"></script>
