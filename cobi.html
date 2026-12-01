@@ -299,7 +299,5 @@ window.PROJECT = {
   UI.onScroll((y, vh) => { if (reduce) return; const p = (y + vh - cl.t) / (cl.h + vh); if (p < 0 || p > 1) return; set(ci, 'transform', `translate3d(0,${((p - .5) * -12).toFixed(2)}%,0)`); });
 })();
 </script>
-<script src="site.config.js"></script>
-<script src="shared/apply.js"></script>
 </body>
 </html>

@@ -12,7 +12,6 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const gl = cvs.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, powerPreference: 'high-performance' });
   if (!gl){ cvs.remove(); return; }
-  let MB = 1, MD = 1; const setMX = m => { MB = (m && m.brightness) || 1; MD = (m && m.dot) || 1; }; setMX(window.SITE && SITE.matrix); addEventListener('site:matrix', e => setMX(e.detail));   // your dials, from site.config.js
   const clamp = (v, a, b) => Math.min(Math.max(v, a), b), smooth = t => t * t * (3 - 2 * t), lerp = (a, b, t) => a + (b - a) * t;
 
   /* ───────── shaders ───────── */
@@ -264,8 +263,8 @@ void main(){
     gl.uniform3f(u2.uRip, ripX, ripY, ripT0 < 0 ? -1 : (now - ripT0) / 1000); gl.uniform1f(u2.uRipS, 2.3); gl.uniform1f(u2.uLedP, .7 + .3 * Math.sin(T * 2.6));
     { let fx = 0, fy = 0, hx = 1, hy = 1; if (fieldEl){ const fr = fieldEl.getBoundingClientRect(); fx = ((fr.left + fr.right) / 2 / W) * 2 - 1; fy = -(((fr.top + fr.bottom) / 2 / H) * 2 - 1); hx = (fr.right - fr.left) / W * .86; hy = (fr.bottom - fr.top) / H * .92; } gl.uniform4f(u2.uFr, fx, fy, hx, hy); } gl.uniform1f(u2.uPt, ptv); gl.uniform1f(u2.uAspS, asp); gl.uniform2f(u2.uDim, cols, rows); gl.uniform2f(u2.uRes, cvs.width, cvs.height);
     const thK = (THEMES[document.documentElement.dataset.theme] || THEMES.default).k || 1;
-    gl.uniform1f(u2.uA, MB * thK * lerp(mobile ? .8 : .95, mobile ? .4 : .5, sw) * lerp(lerp(1, .5, wk), .95, pvS)); gl.uniform1f(u2.uGain, 1); gl.uniform1f(u2.uCapP, .58);
-    gl.uniform1f(u2.uCap, lerp(.86, .5, sw)); gl.uniform1f(u2.uSz, MD * lerp(lerp(.4, .26, sw), .32, pvS)); gl.uniform1f(u2.uRed, 1 - sw); gl.uniform1f(u2.uBase, .075); gl.uniform1f(u2.uIn, ie);
+    gl.uniform1f(u2.uA, thK * lerp(mobile ? .8 : .95, mobile ? .4 : .5, sw) * lerp(lerp(1, .5, wk), .95, pvS)); gl.uniform1f(u2.uGain, 1); gl.uniform1f(u2.uCapP, .58);
+    gl.uniform1f(u2.uCap, lerp(.86, .5, sw)); gl.uniform1f(u2.uSz, lerp(lerp(.4, .26, sw), .32, pvS)); gl.uniform1f(u2.uRed, 1 - sw); gl.uniform1f(u2.uBase, .075); gl.uniform1f(u2.uIn, ie);
     updateLanes(); gl.uniform4fv(uLn, LN); gl.uniform1fv(uLs, LS);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }

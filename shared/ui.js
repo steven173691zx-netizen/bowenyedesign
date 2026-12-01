@@ -133,7 +133,7 @@
   }, 600));
 
   /* always open on the hero */
-  if (location.hash && location.hash !== '#edit') history.replaceState(null, '', location.pathname + location.search);
+  if (location.hash) history.replaceState(null, '', location.pathname + location.search);
   const toTop = () => scrollTo({ top: 0, behavior: 'instant' });
   toTop(); addEventListener('load', () => { toTop(); setTimeout(toTop, 0); }); addEventListener('pageshow', toTop);
 

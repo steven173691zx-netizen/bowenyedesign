@@ -1035,7 +1035,7 @@ if (sessionStorage.getItem('fromGrid')) { sessionStorage.removeItem('fromGrid');
   new ResizeObserver(remeasure).observe(document.body);
   if (reduce) setColour(0);
   onScroll();
-  if (location.hash && location.hash !== '#edit') history.replaceState(null, '', location.pathname + location.search);
+  if (location.hash) history.replaceState(null, '', location.pathname + location.search);
   const toTop = () => scrollTo({ top: 0, behavior: 'instant' });
   toTop();
   addEventListener('load', () => { toTop(); setTimeout(toTop, 0); });
@@ -1061,7 +1061,5 @@ if (sessionStorage.getItem('fromGrid')) { sessionStorage.removeItem('fromGrid');
   const go = () => document.querySelectorAll('main > section, main > div, section.sec, footer, .sign, .hero').forEach(s => io.observe(s));
   document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', go) : go(); })();
 </script>
-<script src="site.config.js"></script>
-<script src="shared/apply.js"></script>
 </body>
 </html>
